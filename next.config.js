@@ -5,7 +5,12 @@ const nextConfig = {
   
   // Image optimization
   images: {
-    domains: ['veshant.in'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'veshant.in',
+      },
+    ],
     formats: ['image/avif', 'image/webp'],
   },
   
@@ -66,18 +71,6 @@ const nextConfig = {
 
   // Optimize for production
 
-  // Bundle analyzer for production optimization
-  webpack: (config, { isServer }) => {
-    // Optimize bundle for production
-    if (!isServer) {
-      config.resolve.fallback = {
-        ...config.resolve.fallback,
-        fs: false,
-      };
-    }
-    
-    return config;
-  },
 }
 
 module.exports = nextConfig
