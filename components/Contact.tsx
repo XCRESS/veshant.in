@@ -1,86 +1,101 @@
 'use client';
 
+import { useIstClock, useReveal } from './hooks';
+import Magnet from './Magnet';
 import styles from './Contact.module.css';
 
-export default function Contact() {
+const MEGA = "LET'S TALK";
 
-  const contactMethods = [
-    {
-      platform: 'Email',
-      handle: 'veshantdahiya@gmail.com',
-      link: 'mailto:veshantdahiya@gmail.com'
-    },
-    {
-      platform: 'LinkedIn',
-      handle: '/in/veshant-dahiya',
-      link: 'https://linkedin.com/in/veshant-dahiya'
-    },
-    {
-      platform: 'GitHub',
-      handle: '@xcress',
-      link: 'https://github.com/xcress'
-    }
-  ];
+const SOCIALS = [
+  { label: 'Email', handle: 'veshantdahiya@gmail.com', href: 'mailto:veshantdahiya@gmail.com' },
+  { label: 'LinkedIn', handle: '/in/veshant-dahiya', href: 'https://linkedin.com/in/veshant-dahiya' },
+  { label: 'GitHub', handle: '@xcress', href: 'https://github.com/xcress' },
+];
+
+export default function Contact() {
+  const time = useIstClock();
+  const headRef = useReveal<HTMLDivElement>(0.3);
+  const bodyRef = useReveal<HTMLDivElement>(0.15);
 
   return (
-    <section id="contact" className={styles.section}>
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <span className={styles.sectionNumber}>05</span>
-          <h2 className={styles.sectionTitle}>Get In Touch</h2>
-          <div className={styles.titleLine}></div>
+    <footer id="contact" className={styles.footer}>
+      <div ref={headRef} className="sec-head">
+        <span className="sec-num">( 05 )</span>
+        <h2 className="sec-title r-mask"><span>Contact</span></h2>
+        <div className="sec-rule r-line" style={{ '--rd': '0.3s' } as React.CSSProperties} />
+      </div>
+
+      <div ref={bodyRef} className={styles.body}>
+        <div className={`${styles.pitch} r-fade`}>
+          <p className={styles.pitchLine}>
+            Have an idea worth <em>building?</em>
+          </p>
+          <span className={styles.badge}>
+            <span className="pulse-dot" /> Open for freelance &amp; collabs
+          </span>
         </div>
 
-        <div className={styles.content}>
-          <div className={styles.textContent}>
-            <h3 className={styles.headline}>
-              Let&apos;s Build Something
-              <span className={styles.accent}> Amazing </span>
-              Together
-            </h3>
-            <p className={styles.description}>
-              I&apos;m currently working at Cosmos Financial Group, but I&apos;m always interested in hearing about new opportunities,
-              collaborations, or just having a conversation about technology and innovation.
-            </p>
-            <div className={styles.availability}>
-              <span className={styles.statusDot}></span>
-              <span>Available for freelance projects</span>
-            </div>
-          </div>
+        <a
+          href="mailto:veshantdahiya@gmail.com"
+          className={styles.mega}
+          data-cursor="view"
+          data-cursor-label="SAY HI"
+        >
+          <span className={`r-mask ${styles.megaMask}`}>
+            <span className={styles.megaText}>
+              {MEGA.split('').map((ch, i) =>
+                ch === ' ' ? (
+                  <span key={i} className={styles.megaSpace} />
+                ) : (
+                  <span
+                    key={i}
+                    className={styles.megaLetter}
+                    style={{ '--wi': i } as React.CSSProperties}
+                  >
+                    {ch}
+                  </span>
+                )
+              )}
+            </span>
+          </span>
+        </a>
 
-          <div className={styles.contactMethods}>
-            {contactMethods.map((method, index) => (
-              <a
-                key={index}
-                href={method.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.contactLink}
-              >
-                <div className={styles.linkContent}>
-                  <span className={styles.platform}>{method.platform}</span>
-                  <span className={styles.handle}>{method.handle}</span>
-                </div>
-                <span className={styles.arrow}>↗</span>
-              </a>
-            ))}
-          </div>
-
-          <div className={styles.directContact}>
-            <a href="mailto:veshantdahiya@gmail.com" className={styles.ctaButton}>
-              <span>SEND ME AN EMAIL</span>
-              <span className={styles.buttonIcon}>→</span>
+        <div className={styles.links}>
+          {SOCIALS.map((s, i) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target={s.href.startsWith('http') ? '_blank' : undefined}
+              rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              className={`${styles.link} r-fade`}
+              style={{ '--rd': `${0.15 + i * 0.08}s` } as React.CSSProperties}
+            >
+              <span className={styles.linkLabel}>{s.label}</span>
+              <span className={styles.linkHandle}>
+                <span className="roll">
+                  <span className="roll__in">
+                    <span>{s.handle}</span>
+                    <span aria-hidden="true">{s.handle}</span>
+                  </span>
+                </span>
+              </span>
+              <span className={styles.linkArrow}>↗</span>
             </a>
-          </div>
-        </div>
-
-        {/* Geometric decoration */}
-        <div className={styles.decoration}>
-          <div className={styles.square1}></div>
-          <div className={styles.square2}></div>
-          <div className={styles.triangle}></div>
+          ))}
         </div>
       </div>
-    </section>
+
+      <div className={styles.bar}>
+        <span>© Veshant Singh Dahiya</span>
+        <span className={styles.barTime} suppressHydrationWarning>
+          Faridabad, IN — {time} IST
+        </span>
+        <Magnet strength={0.4}>
+          <a href="#hero" className={styles.top}>
+            Back to top <span className={styles.topArrow}>↑</span>
+          </a>
+        </Magnet>
+      </div>
+    </footer>
   );
 }

@@ -1,114 +1,92 @@
 'use client';
 
+import { useReveal } from './hooks';
 import styles from './Skills.module.css';
 
+const ROWS = [
+  {
+    category: 'Languages',
+    skills: ['JavaScript', 'TypeScript', 'Python', 'HTML', 'CSS'],
+    level: 'Expert',
+  },
+  {
+    category: 'Frontend',
+    skills: ['React', 'Next.js', 'Tailwind', 'PWA', 'TWA'],
+    level: 'Expert',
+  },
+  {
+    category: 'Backend',
+    skills: ['Node.js', 'Express', 'FastAPI', 'REST', 'WebSockets'],
+    level: 'Advanced',
+  },
+  {
+    category: 'Database',
+    skills: ['MongoDB', 'PostgreSQL', 'Redis', 'Vector DB'],
+    level: 'Advanced',
+  },
+  {
+    category: 'AI / ML',
+    skills: ['RAG', 'LangChain', 'OpenAI API', 'Prompt Engineering'],
+    level: 'Advanced',
+  },
+  {
+    category: 'Cloud & Ops',
+    skills: ['AWS', 'Docker', 'CI/CD', 'Linux'],
+    level: 'Solid',
+  },
+];
+
 export default function Skills() {
-  const skillCategories = [
-    {
-      category: 'Languages',
-      icon: '▲',
-      skills: ['JavaScript', 'TypeScript', 'Python', 'HTML5', 'CSS3'],
-      level: 'Expert',
-      color: 'red'
-    },
-    {
-      category: 'Frontend', 
-      icon: '■',
-      skills: ['React', 'Next.js', 'Tailwind CSS', 'PWA', 'TWA'],
-      level: 'Expert',
-      color: 'black'
-    },
-    {
-      category: 'Backend',
-      icon: '◆',
-      skills: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'WebSockets'],
-      level: 'Advanced',
-      color: 'red'
-    },
-    {
-      category: 'Database',
-      icon: '●',
-      skills: ['MongoDB', 'PostgreSQL', 'Redis', 'Vector DB'],
-      level: 'Advanced',
-      color: 'black'
-    },
-    {
-      category: 'Cloud & DevOps',
-      icon: '⬢',
-      skills: ['AWS', 'Docker', 'CI/CD', 'Linux'],
-      level: 'Intermediate',
-      color: 'red'
-    },
-    {
-      category: 'AI/ML',
-      icon: '◉',
-      skills: ['RAG Applications', 'LangChain', 'OpenAI API', 'Prompt Engineering'],
-      level: 'Advanced',
-      color: 'black'
-    }
-  ];
+  const headRef = useReveal<HTMLDivElement>(0.3);
+  const listRef = useReveal<HTMLDivElement>(0.1);
 
   return (
-    <section id="skills" className={styles.section}>
-      {/* Artistic Background Elements */}
-      <div className={styles.backgroundArt}>
-        <div className={styles.artTriangle1}></div>
-        <div className={styles.artSquare1}></div>
-        <div className={styles.artHexagon1}></div>
-        <div className={styles.artLine1}></div>
-        <div className={styles.artLine2}></div>
-        <div className={styles.artCircle1}></div>
+    <section id="stack" className={styles.section}>
+      <span className="ghost-num" aria-hidden="true">04</span>
+      <div ref={headRef} className="sec-head">
+        <span className="sec-num">( 04 )</span>
+        <h2 className="sec-title r-mask"><span>The Stack</span></h2>
+        <div className="sec-rule r-line" style={{ '--rd': '0.3s' } as React.CSSProperties} />
       </div>
 
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <span className={styles.sectionNumber}>04</span>
-          <h2 className={styles.sectionTitle}>Technical Skills</h2>
-          <div className={styles.titleLine}></div>
-        </div>
+      <div ref={listRef} className={styles.list}>
+        {ROWS.map((row, i) => (
+          <div
+            key={row.category}
+            className={`${styles.row} r-fade`}
+            style={{ '--rd': `${i * 0.07}s` } as React.CSSProperties}
+          >
+            <div className={styles.rowInner}>
+              <span className={styles.rowNum}>0{i + 1}</span>
+              <h3 className={styles.rowTitle}>{row.category}</h3>
+              <span className={styles.rowLevel}>{row.level}</span>
+            </div>
 
-        <div className={styles.skillsGrid}>
-          {skillCategories.map((category, index) => (
-            <div key={index} className={`${styles.skillCard} ${category.color === 'black' ? styles.blackCard : styles.redCard}`}>
-              <div className={styles.cardHeader}>
-                <div className={styles.cardIcon}>{category.icon}</div>
-                <div className={styles.cardTitle}>
-                  <h3 className={styles.categoryName}>{category.category}</h3>
-                  <span className={styles.skillLevel}>{category.level}</span>
-                </div>
-              </div>
-              
-              <div className={styles.skillTags}>
-                {category.skills.map((skill, skillIndex) => (
-                  <span key={skillIndex} className={styles.skillTag}>
-                    {skill}
-                  </span>
+            {/* static fallback for touch screens; hidden on desktop */}
+            <p className={styles.rowSkills}>{row.skills.join(' · ')}</p>
+
+            {/* hover state: the row becomes a live ticker of its tools */}
+            <div className={styles.rowMarquee} aria-hidden="true">
+              <div className={styles.mTrack}>
+                {[0, 1].map((k) => (
+                  <div key={k} className={styles.mChunk}>
+                    {row.skills.map((s) => (
+                      <span key={s} className={styles.mItem}>
+                        {s} <em className={styles.mSep}>✦</em>
+                      </span>
+                    ))}
+                  </div>
                 ))}
               </div>
-
-              <div className={styles.cardFooter}>
-                <span className={styles.skillCount}>{category.skills.length} Skills</span>
-                <div className={styles.cardDecoration}></div>
-              </div>
             </div>
-          ))}
-        </div>
-
-        <div className={styles.statsSection}>
-          <div className={styles.statCard}>
-            <span className={styles.statNumber}>25+</span>
-            <span className={styles.statLabel}>Technologies</span>
           </div>
-          <div className={styles.statCard}>
-            <span className={styles.statNumber}>2+</span>
-            <span className={styles.statLabel}>Years Experience</span>
-          </div>
-          <div className={styles.statCard}>
-            <span className={styles.statNumber}>100%</span>
-            <span className={styles.statLabel}>Commitment</span>
-          </div>
-        </div>
+        ))}
       </div>
+
+      <p className={styles.footnote}>
+        <span className={styles.footnoteStar}>✳</span> 25+ technologies,
+        one rule — if it ships to production, it counts.
+      </p>
     </section>
   );
 }

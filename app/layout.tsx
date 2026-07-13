@@ -1,21 +1,40 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anton, Instrument_Serif, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const anton = Anton({
+  variable: "--font-anton",
+  weight: "400",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument",
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
+  display: "swap",
 });
+
+const spaceMono = Space_Mono({
+  variable: "--font-space",
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0e0e0c",
+  colorScheme: "light",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://veshant.in'),
   title: {
-    default: 'Veshant Singh Dahiya',
+    default: 'Veshant Singh Dahiya — Full-Stack Developer',
     template: '%s | Veshant Singh Dahiya'
   },
   description: 'I am a Full-Stack Developer specializing in React, Node.js, Python, and modern web technologies. Building scalable applications with 2+ years of experience in Faridabad, Delhi NCR.',
@@ -23,7 +42,7 @@ export const metadata: Metadata = {
     'Veshant Singh Dahiya',
     'Full Stack Developer',
     'React Developer',
-    'Node.js Developer', 
+    'Node.js Developer',
     'Python Developer',
     'JavaScript Developer',
     'Web Developer',
@@ -133,9 +152,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="color-scheme" content="light" />
         <link rel="canonical" href="https://veshant.in" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon-192x192.png" type="image/png" sizes="192x192" />
@@ -147,7 +163,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${anton.variable} ${instrumentSerif.variable} ${spaceMono.variable}`}
       >
         {children}
       </body>

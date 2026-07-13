@@ -1,0 +1,77 @@
+.band {
+  position: relative;
+  padding: clamp(3rem, 8vw, 7rem) 0;
+  overflow: clip;
+}
+
+.strip {
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+  width: 110%;
+  margin-left: -5%;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.chunk {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.item {
+  font-family: var(--font-d);
+  font-size: clamp(1.6rem, 3.6vw, 3.2rem);
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.55em 0.35em 0.45em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.sep {
+  font-size: 0.5em;
+  transform: translateY(-0.1em);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotate(-1.6deg);
+}
+
+.ink .sep {
+  color: var(--red);
+}
+
+.red {
+  background: var(--red);
+  color: var(--ink);
+  transform: rotate(1.2deg) translateY(-35%);
+  position: relative;
+  z-index: -1;
+}
+
+.red .item {
+  font-family: var(--font-s);
+  font-style: italic;
+  text-transform: none;
+  font-size: clamp(1.4rem, 3vw, 2.6rem);
+}
+
+.red .sep {
+  color: var(--paper);
+}
+
+/* static fallback when JS-driven motion is off */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: auto;
+    overflow: hidden;
+  }
+}

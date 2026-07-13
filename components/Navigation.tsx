@@ -1,82 +1,152 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useIstClock } from './hooks';
 import styles from './Navigation.module.css';
 
+const LINKS = [
+  { label: 'INDEX', href: '#hero', num: '01' },
+  { label: 'ABOUT', href: '#about', num: '02' },
+  { label: 'WORK', href: '#work', num: '03' },
+  { label: 'STACK', href: '#stack', num: '04' },
+  { label: 'CONTACT', href: '#contact', num: '05' },
+];
+
+const GLYPHS = '#@$%&*+=/<>';
+
+/** Text that decodes through random glyphs on hover. */
+function Scramble({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const timer = useRef<number>(0);
+
+  useEffect(() => () => window.clearInterval(timer.current), []);
+
+  const onEnter = () => {
+    const el = ref.current;
+    if (!el) return;
+    let frame = 0;
+    const total = text.length * 2.5;
+    window.clearInterval(timer.current);
+    timer.current = window.setInterval(() => {
+      frame++;
+      const locked = Math.floor((frame / total) * text.length);
+      el.textContent = text
+        .split('')
+        .map((c, i) => (i < locked ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+        .join('');
+      if (frame >= total) {
+        el.textContent = text;
+        window.clearInterval(timer.current);
+      }
+    }, 30);
+  };
+
+  return (
+    <span ref={ref} onMouseEnter={onEnter}>
+      {text}
+    </span>
+  );
+}
+
 export default function Navigation() {
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [open, setOpen] = useState(false);
+  const time = useIstClock();
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-      
-      // Update active section based on scroll position
-      const sections = ['home', 'about', 'projects', 'skills', 'contact'];
-      const scrollPosition = window.scrollY + 100;
-      
-      for (const section of sections) {
-        const element = document.getElementById(section === 'home' ? 'hero' : section);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section);
-            break;
-          }
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? window.scrollY / max : 0;
+        if (progressRef.current) {
+          progressRef.current.style.transform = `scaleX(${p})`;
         }
-      }
+      });
     };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
-  const navItems = [
-    { label: 'Home', href: '#hero', key: 'home' },
-    { label: 'About', href: '#about', key: 'about' },
-    { label: 'Projects', href: '#projects', key: 'projects' },
-    { label: 'Skills', href: '#skills', key: 'skills' },
-    { label: 'Contact', href: '#contact', key: 'contact' },
-  ];
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
+  }, [open]);
 
   return (
     <>
-      {/* Desktop Navigation */}
-      <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
-        <div className={styles.container}>
-          <a href="#hero" className={styles.logo}>
-            <span className={styles.logoText}>VSD</span>
-            <span className={styles.logoAccent}>{'// '}</span>
+      <div className={styles.progress}>
+        <div ref={progressRef} className={styles.progressFill} />
+      </div>
+
+      <header className={styles.nav}>
+        <div className={styles.left}>
+          <a href="#hero" className={styles.logo} aria-label="Back to top">
+            VSD<span className={styles.logoMark}>©</span>
           </a>
-
-          <div className={styles.navLinks}>
-            {navItems.map((item, index) => (
-              <a
-                key={index}
-                href={item.href}
-                className={`${styles.navLink} ${activeSection === item.key ? styles.active : ''}`}
-              >
-                <span className={styles.linkNumber}>0{index + 1}</span>
-                <span className={styles.linkText}>{item.label}</span>
-              </a>
-            ))}
-          </div>
+          <span className={styles.tagline}>Full-Stack Developer — Delhi NCR</span>
         </div>
-      </nav>
 
-      {/* Mobile Slate Navigation */}
-      <div className={styles.mobileNavSlate}>
-        <div className={styles.slateContainer}>
-          {navItems.map((item, index) => (
-            <a
-              key={index}
-              href={item.href}
-              className={`${styles.slateItem} ${activeSection === item.key ? styles.slateActive : ''}`}
-              title={item.label}
-            >
-              <span className={styles.slateNumber}>0{index + 1}</span>
+        <nav className={styles.links} aria-label="Primary">
+          {LINKS.map((l) => (
+            <a key={l.href} href={l.href} className={styles.link}>
+              <span className={styles.linkNum}>{l.num}</span>
+              <Scramble text={l.label} />
             </a>
           ))}
+          <span className={styles.clock} suppressHydrationWarning>
+            {time} IST
+          </span>
+        </nav>
+
+        <button
+          className={styles.menuBtn}
+          onClick={() => setOpen(true)}
+          aria-label="Open menu"
+        >
+          Menu
+        </button>
+      </header>
+
+      <div className={`${styles.overlay} ${open ? styles.overlayOpen : ''}`} aria-hidden={!open}>
+        <div className={styles.overlayHead}>
+          <span className={styles.overlayLogo}>VSD©</span>
+          <button
+            className={styles.closeBtn}
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+          >
+            Close
+          </button>
+        </div>
+
+        <nav className={styles.overlayLinks} aria-label="Mobile">
+          {LINKS.map((l, i) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className={styles.overlayLink}
+              style={{ transitionDelay: open ? `${0.15 + i * 0.06}s` : '0s' }}
+              onClick={() => setOpen(false)}
+            >
+              <span className={styles.overlayNum}>({l.num})</span>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className={styles.overlayFoot}>
+          <a href="mailto:veshantdahiya@gmail.com" className={styles.overlayMail}>
+            veshantdahiya@gmail.com
+          </a>
+          <span suppressHydrationWarning>{time} IST — FARIDABAD, IN</span>
         </div>
       </div>
     </>

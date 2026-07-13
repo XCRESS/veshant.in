@@ -1,126 +1,177 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
+import { useReveal } from './hooks';
 import styles from './Projects.module.css';
 
+const PROJECTS = [
+  {
+    index: '01',
+    title: 'Enterprise HRMS',
+    subtitle: 'multi-tenant, in production',
+    description:
+      'HR platform serving multiple organizations — employee management, location-aware attendance, automated payroll, leave workflows and role-based access. Shipped to the Play Store as a PWA.',
+    tech: ['React', 'Node.js', 'MongoDB', 'Express', 'PWA', 'JWT'],
+    metrics: [
+      { v: '500+', k: 'Daily users' },
+      { v: '5+', k: 'Organizations' },
+      { v: '99.9%', k: 'Uptime' },
+    ],
+    features: [
+      'Multi-tenant architecture',
+      'Attendance with geo-tracking',
+      'Automated payroll processing',
+      'Leave management',
+      'Task report generation',
+      'PWA on Google Play Store',
+    ],
+  },
+  {
+    index: '02',
+    title: 'AI HR Buddy',
+    subtitle: 'RAG-powered, plugged into the HRMS',
+    description:
+      'Retrieval-augmented chatbot answering HR queries in natural language — policies, payslips, leave balances — with live HRMS data, multilingual support and automated ticket creation.',
+    tech: ['Python', 'FastAPI', 'RAG', 'LangChain', 'OpenAI', 'Vector DB'],
+    metrics: [
+      { v: '1K+', k: 'Queries / day' },
+      { v: '95%', k: 'Accuracy' },
+      { v: '<2s', k: 'Response time' },
+    ],
+    features: [
+      'Natural language understanding',
+      'RAG knowledge base',
+      'Real-time HRMS integration',
+      'Multi-lingual support',
+      'Context-aware responses',
+      'Automated ticket creation',
+    ],
+  },
+];
+
 export default function Projects() {
-  const projects = [
-    {
-      title: 'Enterprise HRMS Platform',
-      subtitle: 'Web App & PWA on Play Store',
-      description: 'Comprehensive HR management system serving multiple organizations with employee management, attendance tracking, automated salary generation, and role-based access control.',
-      tech: ['React', 'Node.js', 'MongoDB', 'Express', 'PWA', 'JWT'],
-      status: 'LIVE IN PRODUCTION',
-      features: [
-        'Multi-tenant Architecture',
-        'Attendance with Location Tracking',
-        'Automated Payroll Processing',
-        'Leave Management System',
-        'Task Report Generation',
-        'Available as PWA on Google Play Store'
-      ],
-      platforms: ['Web', 'PWA', 'Play Store'],
-      metrics: {
-        users: '500+',
-        organizations: '5+',
-        uptime: '99.9%'
-      },
-      highlight: true
-    },
-    {
-      title: 'AI HR Buddy',
-      subtitle: 'Integrated with HRMS Platform',
-      description: 'Intelligent RAG-powered chatbot assistant integrated with HRMS, providing instant HR support, policy information, and automating routine employee queries.',
-      tech: ['Python', 'FastAPI', 'RAG', 'LangChain', 'OpenAI', 'Vector DB'],
-      status: 'LIVE IN PRODUCTION',
-      features: [
-        'Natural Language Understanding',
-        'RAG-powered Knowledge Base',
-        'Real-time HRMS Integration',
-        'Multi-lingual Support',
-        'Context-aware Responses',
-        'Automated Ticket Creation'
-      ],
-      platforms: ['Web', 'API'],
-      metrics: {
-        queries: '1000+/day',
-        accuracy: '95%',
-        response: '<2s'
-      },
-      highlight: true
-    }
-  ];
+  const headRef = useReveal<HTMLDivElement>(0.3);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const desktop = window.matchMedia('(min-width: 900px)');
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const cards = cardRefs.current;
+        if (!desktop.matches) {
+          cards.forEach((c) => {
+            if (c) {
+              c.style.transform = '';
+              c.style.filter = '';
+            }
+          });
+          return;
+        }
+        for (let i = 0; i < cards.length - 1; i++) {
+          const card = cards[i];
+          const next = cards[i + 1];
+          if (!card || !next) continue;
+          const vh = window.innerHeight;
+          const p = Math.min(Math.max(1 - next.getBoundingClientRect().top / vh, 0), 1);
+          card.style.transform = `scale(${1 - p * 0.06})`;
+          card.style.filter = `brightness(${1 - p * 0.35})`;
+        }
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const onCardMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
 
   return (
-    <section id="projects" className={styles.section}>
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <span className={styles.sectionNumber}>03</span>
-          <h2 className={styles.sectionTitle}>Featured Projects</h2>
-          <div className={styles.titleLine}></div>
-        </div>
+    <section id="work" className={styles.section}>
+      <span className="ghost-num" aria-hidden="true">03</span>
+      <div ref={headRef} className="sec-head">
+        <span className="sec-num">( 03 )</span>
+        <h2 className="sec-title r-mask"><span>Selected Work</span></h2>
+        <div className="sec-rule r-line" style={{ '--rd': '0.3s' } as React.CSSProperties} />
+      </div>
 
-        <div className={styles.projectsGrid}>
-          {projects.map((project, index) => (
-            <div 
-              key={index} 
-              className={`${styles.projectCard} ${index % 2 === 0 ? styles.blackCard : styles.whiteCard}`}
-            >
-              <div className={styles.cardHeader}>
-                <div>
-                  <h3 className={styles.projectTitle}>{project.title}</h3>
-                  <p className={styles.projectSubtitle}>{project.subtitle}</p>
-                </div>
-                <span className={styles.status}>
-                  {project.status}
-                </span>
-              </div>
-
-              <p className={styles.projectDescription}>{project.description}</p>
-
-              {/* Metrics */}
-              <div className={styles.metrics}>
-                {Object.entries(project.metrics).map(([key, value]) => (
-                  <div key={key} className={styles.metric}>
-                    <span className={styles.metricValue}>{value}</span>
-                    <span className={styles.metricLabel}>{key}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Platforms */}
-              <div className={styles.platforms}>
-                {project.platforms.map((platform, idx) => (
-                  <span key={idx} className={styles.platform}>{platform}</span>
-                ))}
-              </div>
-
-              {/* Features */}
-              <div className={styles.features}>
-                {project.features.map((feature, idx) => (
-                  <div key={idx} className={styles.feature}>
-                    <span className={styles.featureIcon}>◆</span>
-                    <span>{feature}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Tech Stack */}
-              <div className={styles.techStack}>
-                {project.tech.map((tech, idx) => (
-                  <span key={idx} className={styles.techTag}>{tech}</span>
-                ))}
-              </div>
-
+      <div ref={stackRef} className={styles.stack}>
+        {PROJECTS.map((p, i) => (
+          <article
+            key={p.index}
+            ref={(node) => { cardRefs.current[i] = node; }}
+            className={`${styles.card} ${i % 2 === 0 ? styles.cardInk : styles.cardPaper}`}
+            style={{ top: `calc(var(--nav-h) + ${1 + i * 1.5}rem)` }}
+            onMouseMove={onCardMove}
+          >
+            <div className={styles.spot} aria-hidden="true" />
+            <div className={styles.cardTop}>
+              <span className={styles.cardIndex}>({p.index})</span>
+              <span className={styles.cardStatus}>
+                <span className="pulse-dot" /> Live in production
+              </span>
             </div>
-          ))}
-        </div>
 
-        <div className={styles.moreProjects}>
-          <a href="https://github.com/xcress" className={styles.viewMore}>
-            View More Projects on GitHub
-            <span className={styles.arrow}>→</span>
-          </a>
-        </div>
+            <div className={styles.cardBody}>
+              <div className={styles.cardMain}>
+                <h3 className={styles.cardTitle}>{p.title}</h3>
+                <p className={styles.cardSub}>{p.subtitle}</p>
+                <p className={styles.cardDesc}>{p.description}</p>
+                <ul className={styles.features}>
+                  {p.features.map((f) => (
+                    <li key={f}>
+                      <span className={styles.featureStar}>✦</span> {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className={styles.cardSide}>
+                <div className={styles.metrics}>
+                  {p.metrics.map((m) => (
+                    <div key={m.k} className={styles.metric}>
+                      <span className={styles.metricV}>{m.v}</span>
+                      <span className={styles.metricK}>{m.k}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className={styles.tech}>
+                  {p.tech.map((t) => (
+                    <span key={t} className={styles.tag}>{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+
+        <a
+          ref={(node) => { cardRefs.current[PROJECTS.length] = node; }}
+          href="https://github.com/xcress"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.card} ${styles.cardMore}`}
+          style={{ top: `calc(var(--nav-h) + ${1 + PROJECTS.length * 1.5}rem)` }}
+          data-cursor="view"
+          data-cursor-label="OPEN"
+        >
+          <span className={styles.moreSmall}>There&apos;s more where that came from</span>
+          <span className={styles.moreBig}>
+            GitHub <span className={styles.moreArrow}>↗</span>
+          </span>
+          <span className={styles.moreHandle}>@xcress</span>
+        </a>
       </div>
     </section>
   );

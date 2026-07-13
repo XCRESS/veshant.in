@@ -1,0 +1,87 @@
+.dot,
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.dot {
+  z-index: 10002;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* outer ring only carries position — visuals live on the inner element so
+   press-scaling never distorts the translate coordinates */
+.ring {
+  z-index: 10001;
+}
+
+.ringIn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  mix-blend-mode: difference;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.ring[data-state='link'] .ringIn {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* solid badge — difference blending over red text looks glitchy */
+.ring[data-state='view'] .ringIn {
+  width: 96px;
+  height: 96px;
+  mix-blend-mode: normal;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.label {
+  font-family: var(--font-m);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--paper);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.ring[data-state='view'] .label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pressed .ringIn {
+  transform: translate(-50%, -50%) scale(0.82);
+}
+
+@media (pointer: coarse) {
+  .dot,
+  .ring {
+    display: none;
+  }
+}
