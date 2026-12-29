@@ -5,21 +5,20 @@ import { useReveal } from './hooks';
 import styles from './About.module.css';
 
 const STATEMENT: { t: string; accent?: boolean }[] = [
-  { t: 'I' }, { t: 'build' }, { t: 'production-grade', accent: true },
-  { t: 'systems' }, { t: 'for' }, { t: 'real' }, { t: 'people' }, { t: '—' },
-  { t: 'from' }, { t: 'a' }, { t: 'multi-tenant' }, { t: 'HRMS' },
-  { t: 'serving' }, { t: '500+', accent: true }, { t: 'employees' },
-  { t: 'to' }, { t: 'RAG-powered', accent: true }, { t: 'AI' },
-  { t: 'assistants' }, { t: 'answering' }, { t: '1,000+' },
-  { t: 'queries' }, { t: 'a' }, { t: 'day.' },
+  { t: 'I' }, { t: 'build' }, { t: 'complete', accent: true }, { t: 'products' },
+  { t: 'for' }, { t: 'real' }, { t: 'businesses.' }, { t: 'From' },
+  { t: 'HR' }, { t: 'operations' }, { t: 'to' }, { t: 'private-market' },
+  { t: 'research' }, { t: 'and' }, { t: 'IPO-readiness' }, { t: 'assessment,' },
+  { t: 'I' }, { t: 'own' }, { t: 'the' }, { t: 'work' },
+  { t: 'from' }, { t: 'idea' }, { t: 'to' }, { t: 'deployment.', accent: true },
 ];
 
 const FACTS = [
   { k: 'Location', v: 'Faridabad — Delhi NCR, IN' },
-  { k: 'Role', v: 'Full-Stack Developer' },
+  { k: 'Role', v: 'Product Engineer · Full-Stack & GenAI' },
   { k: 'Company', v: 'Cosmos Financial Group' },
   { k: 'Writing code since', v: '2021' },
-  { k: 'Weapons', v: 'MERN · FastAPI · RAG · PWA / TWA' },
+  { k: 'Focus', v: 'Product ownership · Full-stack · GenAI agents' },
 ];
 
 export default function About() {
@@ -108,7 +107,7 @@ export default function About() {
           >
             <span className="pulse-dot" />
             <span>
-              Currently building — Enterprise HRMS &amp; AI&nbsp;HR&nbsp;Buddy
+              Selected work: HRMS · Infinia Securities · IRA
             </span>
           </div>
         </div>

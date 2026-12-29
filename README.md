@@ -1,6 +1,6 @@
 # Hey there! 👋 I'm Veshant Singh Dahiya
 
-**Full-Stack Developer** currently building cool stuff at **Cosmos Financial Group**
+**Product Engineer · Full-Stack & GenAI** currently building products at **Cosmos Financial Group**
 
 🌐 **[Check out my portfolio →](https://veshant.in)**
 
@@ -12,8 +12,8 @@ This is my personal portfolio website - basically where I show off my work and t
 
 **What makes it special:**
 - **Smooth animations** that don't get in your way
-- **Works perfectly on your phone** (or any device really)
-- **Lightning fast** - no waiting around for pages to load
+- **Responsive layouts** for mobile and desktop
+- **Performance-minded design**
 - **My personality** shines through the design
 
 I spent a lot of time making sure it feels personal and authentic, not just another generic portfolio template.
@@ -21,15 +21,15 @@ I spent a lot of time making sure it feels personal and authentic, not just anot
 ## What I Built It With
 
 **Frontend Magic:**
-- **Next.js 15** - The React framework that makes everything smooth
+- **Next.js 16** - The React framework that makes everything smooth
 - **TypeScript** - Because I like my code bug-free
 - **CSS Modules** - Clean, organized styling
 - **Custom animations** - All coded by hand, no heavy libraries
 
 **The Good Stuff:**
-- Loads in under 2 seconds
+- Built with Next.js and CSS Modules
 - Looks great on everything from phones to ultrawide monitors  
-- Actually accessible (screen readers work perfectly)
+- Reduced-motion support and semantic navigation
 - SEO optimized so people can find my work
 
 ## Want to Run It Locally?

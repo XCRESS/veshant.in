@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react';
 import styles from './Marquee.module.css';
 
 const STACK = [
-  'React', 'Node.js', 'Python', 'FastAPI', 'Next.js', 'MongoDB',
-  'PostgreSQL', 'RAG Pipelines', 'TypeScript', 'AWS', 'Docker', 'PWA',
+  'React', 'Node.js', 'Python', 'TypeScript', 'Next.js', 'MongoDB',
+  'PostgreSQL', 'Tool Calling', 'Supabase', 'Whisper', 'Docker', 'GitHub Actions',
 ];
 
 const SHIP = [

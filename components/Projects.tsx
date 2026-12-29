@@ -7,44 +7,96 @@ import styles from './Projects.module.css';
 const PROJECTS = [
   {
     index: '01',
-    title: 'Enterprise HRMS',
-    subtitle: 'multi-tenant, in production',
+    title: 'IntakeSense HRMS',
+    subtitle: 'People operations · Cosmos Financial Group',
+    status: 'Business product',
+    href: 'https://hr.intakesense.com',
+    linkLabel: 'hr.intakesense.com',
     description:
-      'HR platform serving multiple organizations — employee management, location-aware attendance, automated payroll, leave workflows and role-based access. Shipped to the Play Store as a PWA.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Express', 'PWA', 'JWT'],
-    metrics: [
-      { v: '500+', k: 'Daily users' },
-      { v: '5+', k: 'Organizations' },
-      { v: '99.9%', k: 'Uptime' },
+      'Built the HR platform from scratch as the sole developer. It brings employee records, attendance, leave, expenses, payroll, letters and reporting together across multiple companies.',
+    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
+    highlights: [
+      { v: 'HR', k: 'Multi-company operations' },
+      { v: 'AI', k: 'HR Buddy · tool-calling assistant' },
+      { v: 'PDF', k: 'Payslips & letters' },
     ],
     features: [
-      'Multi-tenant architecture',
-      'Attendance with geo-tracking',
-      'Automated payroll processing',
-      'Leave management',
-      'Task report generation',
-      'PWA on Google Play Store',
+      'Location-based attendance',
+      'Leave & expense approvals',
+      'Department work calendars',
+      'Bulk payslips & task reports',
+      'Role-based access',
+      'HR Buddy with approval controls',
     ],
   },
   {
     index: '02',
-    title: 'AI HR Buddy',
-    subtitle: 'RAG-powered, plugged into the HRMS',
+    title: 'Infinia Securities',
+    subtitle: 'Private-market research · Cosmos Financial Group',
+    status: 'Business product',
+    href: 'https://infiniasecurities.com',
+    linkLabel: 'infiniasecurities.com',
     description:
-      'Retrieval-augmented chatbot answering HR queries in natural language — policies, payslips, leave balances — with live HRMS data, multilingual support and automated ticket creation.',
-    tech: ['Python', 'FastAPI', 'RAG', 'LangChain', 'OpenAI', 'Vector DB'],
-    metrics: [
-      { v: '1K+', k: 'Queries / day' },
-      { v: '95%', k: 'Accuracy' },
-      { v: '<2s', k: 'Response time' },
+      'Built the private-market research platform from the ground up, including the public experience, IRA Score research interface and account onboarding. Integrated identity checks and automated deployment.',
+    tech: ['Next.js', 'TypeScript', 'Docker', 'GitHub Actions'],
+    highlights: [
+      { v: 'KYC', k: 'Identity verification' },
+      { v: 'IRA', k: 'Company research experience' },
+      { v: 'CI/CD', k: 'Automated deployments' },
     ],
     features: [
-      'Natural language understanding',
-      'RAG knowledge base',
-      'Real-time HRMS integration',
-      'Multi-lingual support',
-      'Context-aware responses',
-      'Automated ticket creation',
+      'Private-company research',
+      'IRA Score comparisons',
+      'Account onboarding',
+      'PAN & DigiLocker checks',
+      'Docker deployment workflow',
+      'DigitalOcean hosting',
+    ],
+  },
+  {
+    index: '03',
+    title: 'IRA',
+    subtitle: 'IPO-readiness assessment · Cosmos Financial Group',
+    status: 'Business product',
+    href: 'https://irascore.com',
+    linkLabel: 'irascore.com',
+    description:
+      'Built the assessment submission and review journey, from collecting information to routing assessments for reviewer feedback and decisions. Integrated company data and automated scoring with operational dashboards.',
+    tech: ['Web application', 'Third-party APIs', 'Probe42'],
+    highlights: [
+      { v: 'Score', k: 'Automated assessment scoring' },
+      { v: 'Review', k: 'Assessor-to-reviewer handoff' },
+      { v: 'Data', k: 'Company-data integration' },
+    ],
+    features: [
+      'IPO-readiness submissions',
+      'Assessor & reviewer workflows',
+      'Feedback & decisions',
+      'Probe42 integration',
+      'Lead tracking',
+      'Pending-review dashboards',
+    ],
+  },
+  {
+    index: '04',
+    title: 'Agent V',
+    subtitle: 'Personal project · Voice-enabled AI agent',
+    status: 'Personal project',
+    href: 'https://github.com/XCRESS/Agent_V',
+    linkLabel: 'View source on GitHub',
+    description:
+      'Built a Python assistant that turns speech into tool-driven actions. Explored concurrent tool execution, individual timeouts and tests for speech transcription and tool handling.',
+    tech: ['Python', 'Whisper', 'asyncio'],
+    highlights: [
+      { v: 'STT', k: 'Speech transcription' },
+      { v: 'Tools', k: 'Concurrent tool execution' },
+      { v: 'Tests', k: 'Speech & tool handling' },
+    ],
+    features: [
+      'Voice-first interaction',
+      'Whisper transcription',
+      'Tool orchestration',
+      'Per-tool timeouts',
     ],
   },
 ];
@@ -56,7 +108,7 @@ export default function Projects() {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const desktop = window.matchMedia('(min-width: 900px)');
+    const desktop = window.matchMedia('(min-width: 901px) and (min-height: 721px)');
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -119,7 +171,7 @@ export default function Projects() {
             <div className={styles.cardTop}>
               <span className={styles.cardIndex}>({p.index})</span>
               <span className={styles.cardStatus}>
-                <span className="pulse-dot" /> Live in production
+                <span className="pulse-dot" /> {p.status}
               </span>
             </div>
 
@@ -135,11 +187,21 @@ export default function Projects() {
                     </li>
                   ))}
                 </ul>
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.projectLink}
+                  aria-label={`Open ${p.title} (opens in a new tab)`}
+                >
+                  <span>{p.linkLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
 
               <div className={styles.cardSide}>
                 <div className={styles.metrics}>
-                  {p.metrics.map((m) => (
+                  {p.highlights.map((m) => (
                     <div key={m.k} className={styles.metric}>
                       <span className={styles.metricV}>{m.v}</span>
                       <span className={styles.metricK}>{m.k}</span>

@@ -34,13 +34,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://veshant.in'),
   title: {
-    default: 'Veshant Singh Dahiya — Full-Stack Developer',
+    default: 'Veshant Singh Dahiya — Product Engineer | Full-Stack & GenAI',
     template: '%s | Veshant Singh Dahiya'
   },
-  description: 'I am a Full-Stack Developer specializing in React, Node.js, Python, and modern web technologies. Building scalable applications with 2+ years of experience in Faridabad, Delhi NCR.',
+  description: 'Product engineer building full-stack business software and GenAI agents. See my independent product work across HRMS, Infinia Securities and IRA at Cosmos Financial Group.',
   keywords: [
     'Veshant Singh Dahiya',
+    'Product Engineer',
     'Full Stack Developer',
+    'GenAI Engineer',
     'React Developer',
     'Node.js Developer',
     'Python Developer',
@@ -68,22 +70,22 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://veshant.in',
-    title: 'Veshant Singh Dahiya - Full-Stack Developer',
-    description: 'Full-Stack Developer specializing in React, Node.js, Python, and modern web technologies. Currently working at Cosmos Financial Group with 2+ years of experience.',
+    title: 'Veshant Singh Dahiya - Product Engineer | Full-Stack & GenAI',
+    description: 'I build complete business products from requirements to deployment, with full-stack engineering and GenAI agents.',
     siteName: 'Veshant Singh Dahiya Portfolio',
     images: [
       {
         url: '/icon-512x512.png',
         width: 512,
         height: 512,
-        alt: 'Veshant Singh Dahiya - Full-Stack Developer Portfolio',
+        alt: 'Veshant Singh Dahiya - Product Engineer | Full-Stack & GenAI Portfolio',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Veshant Singh Dahiya - Full-Stack Developer',
-    description: 'Full-Stack Developer specializing in React, Node.js, Python, and modern web technologies.',
+    title: 'Veshant Singh Dahiya - Product Engineer | Full-Stack & GenAI',
+    description: 'Product engineer with full-stack and GenAI experience across HRMS, Infinia Securities and IRA.',
     images: ['/icon-512x512.png'],
     creator: '@veshantdahiya',
   },
@@ -123,7 +125,7 @@ export default function RootLayout({
       "https://github.com/xcress",
       "https://linkedin.com/in/veshant-dahiya"
     ],
-    "jobTitle": "Full-Stack Developer",
+    "jobTitle": "Software Developer",
     "worksFor": {
       "@type": "Organization",
       "name": "Cosmos Financial Group"
@@ -141,11 +143,13 @@ export default function RootLayout({
       "JavaScript",
       "TypeScript",
       "Web Development",
-      "Full-Stack Development"
+      "Full-Stack Development",
+      "GenAI",
+      "Product Engineering"
     ],
     "alumniOf": {
       "@type": "EducationalOrganization",
-      "name": "Software Development"
+      "name": "J.C. Bose University of Science and Technology, YMCA"
     }
   };
 

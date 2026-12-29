@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useCounter } from './hooks';
+import { useEffect, useRef } from 'react';
 import Magnet from './Magnet';
 import styles from './Hero.module.css';
 
@@ -22,22 +21,7 @@ function Letters({ word, className, offset = 0 }: { word: string; className?: st
 }
 
 export default function Hero() {
-  const [started, setStarted] = useState(false);
   const titleRef = useRef<HTMLDivElement>(null);
-
-  const years = useCounter(2, started, 1200);
-  const projects = useCounter(10, started, 1500);
-  const users = useCounter(500, started, 1800);
-
-  useEffect(() => {
-    if (document.documentElement.classList.contains('loaded')) {
-      setStarted(true);
-      return;
-    }
-    const onLoaded = () => setStarted(true);
-    window.addEventListener('site:loaded', onLoaded, { once: true });
-    return () => window.removeEventListener('site:loaded', onLoaded);
-  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -95,7 +79,7 @@ export default function Hero() {
               <path id="circ" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
             </defs>
             <text className={styles.badgeText}>
-              <textPath href="#circ">OPEN TO WORK • FULL-STACK DEVELOPER •&#160;</textPath>
+              <textPath href="#circ">OPEN TO WORK • PRODUCT ENGINEER •&#160;</textPath>
             </text>
           </svg>
           <span className={styles.badgeStar}>✳</span>
@@ -107,9 +91,9 @@ export default function Hero() {
         <div className={styles.bottomGrid}>
           <div className={`${styles.blurb} r-fade`} style={{ '--rd': '0.7s' } as React.CSSProperties}>
             <p>
-              Full-stack developer engineering multi-tenant HRMS platforms &amp;
-              RAG-powered AI at <strong>Cosmos Financial Group</strong>. MERN,
-              Python, and everything between idea and production.
+              <strong>Product Engineer · Full-Stack &amp; GenAI.</strong> I independently
+              build business software at Cosmos Financial Group, from the first
+              requirements to a working product, integrations and deployment.
             </p>
             <div className={styles.ctas}>
               <Magnet>
@@ -127,16 +111,16 @@ export default function Hero() {
 
           <div className={`${styles.stats} r-fade`} style={{ '--rd': '0.8s' } as React.CSSProperties}>
             <div className={styles.stat}>
-              <span className={styles.statNum}>{years}+</span>
-              <span className={styles.statLabel}>Years shipping</span>
+              <span className={styles.statNum}>03</span>
+              <span className={styles.statLabel}>Business products featured</span>
             </div>
             <div className={styles.stat}>
-              <span className={styles.statNum}>{projects}+</span>
-              <span className={styles.statLabel}>Projects delivered</span>
+              <span className={styles.statNum}>E2E</span>
+              <span className={styles.statLabel}>Product ownership</span>
             </div>
             <div className={styles.stat}>
-              <span className={styles.statNum}>{users}+</span>
-              <span className={styles.statLabel}>Daily users served</span>
+              <span className={styles.statNum}>AI</span>
+              <span className={styles.statLabel}>Tool-calling agents</span>
             </div>
           </div>
 

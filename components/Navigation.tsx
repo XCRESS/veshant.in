@@ -91,7 +91,7 @@ export default function Navigation() {
           <a href="#hero" className={styles.logo} aria-label="Back to top">
             VSD<span className={styles.logoMark}>©</span>
           </a>
-          <span className={styles.tagline}>Full-Stack Developer — Delhi NCR</span>
+          <span className={styles.tagline}>Product Engineer · Delhi NCR</span>
         </div>
 
         <nav className={styles.links} aria-label="Primary">

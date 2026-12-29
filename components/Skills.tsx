@@ -6,33 +6,33 @@ import styles from './Skills.module.css';
 const ROWS = [
   {
     category: 'Languages',
-    skills: ['JavaScript', 'TypeScript', 'Python', 'HTML', 'CSS'],
-    level: 'Expert',
+    skills: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'HTML', 'CSS'],
+    level: 'Core',
   },
   {
     category: 'Frontend',
-    skills: ['React', 'Next.js', 'Tailwind', 'PWA', 'TWA'],
-    level: 'Expert',
+    skills: ['React', 'Next.js', 'Tailwind CSS', 'PWA'],
+    level: 'Product UI',
   },
   {
     category: 'Backend',
-    skills: ['Node.js', 'Express', 'FastAPI', 'REST', 'WebSockets'],
-    level: 'Advanced',
+    skills: ['Node.js', 'Express', 'REST APIs', 'Authentication', 'Integrations'],
+    level: 'APIs',
   },
   {
     category: 'Database',
-    skills: ['MongoDB', 'PostgreSQL', 'Redis', 'Vector DB'],
-    level: 'Advanced',
+    skills: ['MongoDB', 'PostgreSQL', 'Supabase'],
+    level: 'Data',
   },
   {
-    category: 'AI / ML',
-    skills: ['RAG', 'LangChain', 'OpenAI API', 'Prompt Engineering'],
-    level: 'Advanced',
+    category: 'GenAI',
+    skills: ['LLM tool calling', 'Streaming assistants', 'Whisper', 'Claude Code', 'Cursor'],
+    level: 'Agents',
   },
   {
     category: 'Cloud & Ops',
-    skills: ['AWS', 'Docker', 'CI/CD', 'Linux'],
-    level: 'Solid',
+    skills: ['Docker', 'GitHub Actions', 'DigitalOcean', 'Vercel', 'Linux'],
+    level: 'Delivery',
   },
 ];
 
@@ -84,8 +84,7 @@ export default function Skills() {
       </div>
 
       <p className={styles.footnote}>
-        <span className={styles.footnoteStar}>✳</span> 25+ technologies,
-        one rule — if it ships to production, it counts.
+        <span className={styles.footnoteStar}>✳</span> One rule — pick the tools that make the product work.
       </p>
     </section>
   );

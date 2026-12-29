@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Veshant Singh Dahiya',
     short_name: 'Veshant Portfolio',
-    description: 'I am a Full-Stack Developer specializing in React, Node.js, Python, and modern web technologies.',
+    description: 'Product Engineer · Full-Stack & GenAI. Independent product work across HRMS, Infinia Securities and IRA.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

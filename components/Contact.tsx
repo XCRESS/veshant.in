@@ -31,7 +31,7 @@ export default function Contact() {
             Have an idea worth <em>building?</em>
           </p>
           <span className={styles.badge}>
-            <span className="pulse-dot" /> Open for freelance &amp; collabs
+            <span className="pulse-dot" /> Open to full-time roles &amp; collaborations
           </span>
         </div>
 
